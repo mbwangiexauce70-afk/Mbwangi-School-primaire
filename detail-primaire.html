@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture - MBWANGI SCHOOL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F6F7F9}
+header{background:#0F2A5C;color:white;padding:14px 25px}
+header .top{display:flex;justify-content:space-between;align-items:center}
+header a{color:#FF6B00;text-decoration:none;font-weight:700}
+header a.logout{background:#C00000;color:white;padding:8px 14px;border-radius:8px}
+header .creator{background:rgba(255,255,255,.08);margin-top:10px;padding:8px 12px;border-radius:8px;font-size:13px;text-align:center;border-left:4px solid #FF6B00;line-height:1.6}
+header .creator b{color:#FF6B00} header .creator .date{color:#FFC107}
+.marquee{background:#FF6B00;color:white;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+.marquee span{display:inline-block;animation:defile 20s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.container{max-width:950px;margin:20px auto;padding:0 15px}
+.hero{background:#0F2A5C;color:white;border-radius:12px;padding:22px;text-align:center}
+.hero span{background:#FF6B00;color:white;padding:5px 14px;border-radius:20px;font-weight:800}
+.hero h1{margin:12px 0 5px}
+.teacher-box{background:white;border:2px solid #25D366;border-radius:12px;padding:15px;text-align:center;margin-top:15px}
+.wa{display:inline-block;background:#25D366;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px}
+.viewer{background:white;border-radius:12px;padding:12px;margin-top:15px;border:1px solid #E5E7EB}
+.viewer iframe{width:100%;height:700px;border:1px solid #E5E7EB;border-radius:8px}
+.nav-btn{display:flex;gap:10px;margin-top:15px}
+.nav-btn a{flex:1;text-align:center;background:#0F2A5C;color:white;padding:13px;border-radius:8px;text-decoration:none;font-weight:700}
+footer{background:#0F2A5C;color:white;padding:25px 20px;text-align:center;margin-top:30px}
+footer .dates{background:#FF6B00;padding:10px;border-radius:8px;margin:12px auto;max-width:600px;font-weight:700;font-size:14px}
+footer .contacts{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="top"><a href="index.html">← Accueil</a><b id="headerTxt">MBWANGI SCHOOL</b><a href="index.html">Accueil</a><a class="logout" href="#" onclick="deconnexion()">🔒 Déconnexion</a></div><div class="creator">Créé par <b>l'Ingénieur MBWANGI CP EXAUCE MBWANGI</b> — Né le <span class="date">13 Décembre 2004</span> • Plateforme créée le <span class="date">29 Novembre 2026</span></div></header>
+<div class="marquee"><span>MBWANGI SCHOOL • ENSEIGNEMENT PRIMAIRE • Lecture en ligne • Créée le 29 Novembre 2026 •</span></div>
+<div class="container">
+  <div class="hero"><span id="badge">COURS</span><h1 id="titre">Leçon</h1><p id="sousTitre">Lecture en ligne</p></div>
+  <div class="teacher-box" id="teacherBox"></div>
+  <div class="viewer"><iframe id="pdfViewer" src=""></iframe><p style="text-align:center;padding:10px;color:#666">Fichier : <b id="nomFichier"></b> dans <b>items/primaire/</b></p></div>
+  <div class="nav-btn"><a href="index.html">Toutes les classes</a><a href="#" id="autreBtn" style="background:#FF6B00">Autres leçons</a></div>
+</div>
+<footer><h3>MBWANGI SCHOOL © 2026</h3><div class="dates">Né le 13 Décembre 2004 | Plateforme créée le 29 Novembre 2026</div><div class="contacts"><span>📧 mbwangiexauce70@gmail.com</span><span>📞 0834209244</span><span>📘 Ingénieur Mbwangi CP Kivanga</span><span>🎵 Ingénieur Mbwangi Kivanga</span></div></footer>
+<script>
+// 🔐 PROTECTION PAR CLASSE
+if(localStorage.getItem('mbwangi_connecte')!=='oui'){ window.location.href='login.html'; }
+function deconnexion(){ localStorage.removeItem('mbwangi_connecte'); window.location.href='login.html'; }
+const p=new URLSearchParams(location.search);
+let classe=p.get('classe')||'1ere';
+let nomClasse=p.get('nomClasse')||'1ère Primaire';
+let matiere=p.get('matiere')||'math';
+let nomMatiere=p.get('nomMatiere')||'MATHÉMATIQUES';
+let sous=p.get('sous')||'numeration';
+let nomSous=p.get('nomSous')||'Numération';
+let type=p.get('type')||'cours';
+let role = localStorage.getItem('mbwangi_role');
+let maClasse = localStorage.getItem('mbwangi_classe');
+if(role==='eleve' && classe!==maClasse){ alert('⛔ Tu ne peux voir que ta classe'); window.location.href='login.html'; }
+const enseignants = {
+  "1ere": [{ nom: "Enseignant 1ère - Nom à remplacer", whatsapp: "243800000001" }],
+  "2eme": [{ nom: "Enseignant 2ème - Nom à remplacer", whatsapp: "243800000002" }],
+  "3eme": [{ nom: "Enseignant 3ème - Nom à remplacer", whatsapp: "243800000003" }],
+  "4eme": [{ nom: "Enseignant 4ème - Nom à remplacer", whatsapp: "243800000004" }],
+  "5eme": [{ nom: "Enseignant 5ème - Nom à remplacer", whatsapp: "243800000005" }],
+  "6eme": [{ nom: "Enseignant 6ème - Nom à remplacer", whatsapp: "243800000006" }],
+};
+let ens = enseignants[classe] ? enseignants[classe][0] : enseignants["1ere"][0];
+document.getElementById('teacherBox').innerHTML = `👨‍🏫 <b>${ens.nom}</b> - ${nomClasse} : <a class="wa" href="https://wa.me/${ens.whatsapp}?text=Bonjour%2C%20je%20suis%20en%20${encodeURIComponent(nomClasse)}" target="_blank">💬 WhatsApp</a>`;
+let typeLabel = type==='cours'?'COURS': type==='exercice'?'EXERCICE':'DEVOIR';
+document.getElementById('badge').innerText=typeLabel;
+document.getElementById('titre').innerText=nomMatiere+' - '+nomSous+' - '+typeLabel;
+document.getElementById('sousTitre').innerText=nomClasse+' • '+nomMatiere+' • '+nomSous;
+document.getElementById('headerTxt').innerText=nomSous+' - '+typeLabel;
+let nomFichier = classe+'-'+matiere+'-'+sous+'-'+type+'.pdf';
+document.getElementById('nomFichier').innerText=nomFichier;
+document.getElementById('pdfViewer').src='items/primaire/'+nomFichier;
+document.getElementById('autreBtn').href=`matiere.html?classe=${classe}&nomClasse=${encodeURIComponent(nomClasse)}&matiere=${matiere}&nomMatiere=${encodeURIComponent(nomMatiere)}`;
+</script>
+</body>
+</html>

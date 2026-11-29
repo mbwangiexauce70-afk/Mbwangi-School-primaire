@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accès - MBWANGI SCHOOL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:linear-gradient(135deg,#0F2A5C,#1B4F9C,#FF6B00);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:white;width:100%;max-width:440px;border-radius:16px;padding:30px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.logo{font-size:28px;font-weight:900;color:#0F2A5C} .logo span{color:#FF6B00}
+.box h1{font-size:22px;color:#0F2A5C;margin:12px 0 5px} .box p{color:#666;font-size:14px}
+.creator{background:#FFF3E6;border-left:4px solid #FF6B00;padding:10px;border-radius:8px;font-size:12px;margin:15px 0;line-height:1.6;text-align:left}
+.creator b{color:#0F2A5C}
+label{display:block;text-align:left;font-weight:700;color:#0F2A5C;margin-top:15px;font-size:14px}
+select,input{width:100%;padding:14px;border:2px solid #E5E7EB;border-radius:10px;font-size:16px;margin-top:6px;outline:none}
+select{cursor:pointer} input{text-align:center;letter-spacing:2px}
+select:focus,input:focus{border-color:#FF6B00}
+button{width:100%;background:#0F2A5C;color:white;padding:14px;border:none;border-radius:10px;font-weight:800;font-size:16px;margin-top:14px;cursor:pointer}
+button:hover{background:#FF6B00}
+.show{font-size:13px;color:#007BFF;cursor:pointer;margin-top:8px;display:inline-block}
+.error{background:#FFE0E0;color:#C00000;padding:10px;border-radius:8px;font-size:13px;margin-top:12px;display:none}
+.marquee{margin-top:15px;background:#0F2A5C;color:white;padding:8px;border-radius:8px;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700}
+.marquee span{display:inline-block;animation:defile 15s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.info{margin-top:12px;font-size:12px;color:#888}
+footer{margin-top:12px;font-size:12px;color:#666;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">MBWANGI <span>SCHOOL</span></div>
+  <h1>🔐 Accès Protégé</h1>
+  <p>Enseignement Primaire - Chaque classe a son mot de passe</p>
+  <div class="creator">✨ Créé par <b>l'Ingénieur MBWANGI CP EXAUCE MBWANGI</b><br>Né le <b>13 Décembre 2004</b> • Plateforme créée le <b>29 Novembre 2026</b><br>Analyse et Conception • Développement Web et Applications • Infographie</div>
+  <label>👨‍🎓 Choisis ta classe :</label>
+  <select id="classe">
+    <option value="1ere">1ère Primaire</option>
+    <option value="2eme">2ème Primaire</option>
+    <option value="3eme">3ème Primaire</option>
+    <option value="4eme">4ème Primaire</option>
+    <option value="5eme">5ème Primaire</option>
+    <option value="6eme">6ème Primaire</option>
+  </select>
+  <label>🔑 Mot de passe de ta classe :</label>
+  <input type="password" id="pass" placeholder="Entrez le mot de passe">
+  <span class="show" onclick="voir()">👁️ Afficher / Masquer</span>
+  <button onclick="entrer()">ENTRER →</button>
+  <div class="error" id="error">❌ Mot de passe incorrect pour cette classe.<br>Contactez votre enseignant sur WhatsApp.</div>
+  <div class="marquee"><span>MBWANGI SCHOOL • ENSEIGNEMENT PRIMAIRE • Créée le 29 Novembre 2026 •</span></div>
+  <div class="info">Mot de passe oublié ? Contactez votre enseignant sur WhatsApp<br>ou l'Ingénieur au <b>0834209244</b></div>
+  <footer>📧 mbwangiexauce70@gmail.com<br>📞 0834209244<br>📘 Ingénieur Mbwangi CP Kivanga • 🎵 Ingénieur Mbwangi Kivanga</footer>
+</div>
+<script>
+// ============================================================
+// 🔐 MOTS DE PASSE PAR CLASSE - C'EST ICI QUE TU CHANGES
+// ============================================================
+const MOTS_DE_PASSE = {
+  "1ere": "MBWANGI1",
+  "2eme": "MBWANGI2",
+  "3eme": "MBWANGI3",
+  "4eme": "MBWANGI4",
+  "5eme": "MBWANGI5",
+  "6eme": "MBWANGI6",
+};
+const MOT_DE_PASSE_ADMIN = "EXAUCE2004";
+const NOMS_CLASSES = {
+  "1ere":"1ère Primaire","2eme":"2ème Primaire","3eme":"3ème Primaire",
+  "4eme":"4ème Primaire","5eme":"5ème Primaire","6eme":"6ème Primaire"
+};
+function voir(){
+  let i=document.getElementById('pass');
+  i.type = i.type==='password' ? 'text' : 'password';
+}
+function entrer(){
+  let classe=document.getElementById('classe').value;
+  let p=document.getElementById('pass').value.trim();
+  if(p===MOT_DE_PASSE_ADMIN){
+    localStorage.setItem('mbwangi_connecte','oui');
+    localStorage.setItem('mbwangi_role','admin');
+    localStorage.setItem('mbwangi_classe','toutes');
+    window.location.href='index.html';
+    return;
+  }
+  if(p===MOTS_DE_PASSE[classe]){
+    localStorage.setItem('mbwangi_connecte','oui');
+    localStorage.setItem('mbwangi_role','eleve');
+    localStorage.setItem('mbwangi_classe',classe);
+    localStorage.setItem('mbwangi_nom_classe',NOMS_CLASSES[classe]);
+    window.location.href='classe.html?classe='+classe+'&nom='+encodeURIComponent(NOMS_CLASSES[classe]);
+  }else{
+    document.getElementById('error').style.display='block';
+  }
+}
+document.getElementById('pass').addEventListener('keypress',function(e){ if(e.key==='Enter') entrer(); });
+</script>
+</body>
+</html>

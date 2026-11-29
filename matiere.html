@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçons - MBWANGI SCHOOL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F6F7F9}
+header{background:#0F2A5C;color:white;padding:14px 25px}
+header .top{display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none;font-weight:700}
+header a.logout{background:#C00000;padding:8px 14px;border-radius:8px}
+header .creator{background:rgba(255,255,255,.08);margin-top:10px;padding:8px 12px;border-radius:8px;font-size:13px;text-align:center;border-left:4px solid #FF6B00;line-height:1.6}
+header .creator b{color:#FF6B00} header .creator .date{color:#FFC107}
+.marquee{background:#FF6B00;color:white;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+.marquee span{display:inline-block;animation:defile 20s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.hero{padding:30px 20px;text-align:center}
+.hero h1{font-size:28px;color:#0F2A5C}
+.teacher-box{max-width:700px;margin:0 auto;background:white;border:2px solid #25D366;border-radius:12px;padding:15px;text-align:center}
+.wa{display:inline-block;background:#25D366;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px}
+.grid{max-width:1100px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB}
+.card-top{background:#0F2A5C;color:white;padding:18px;text-align:center}
+.card-body{padding:16px;text-align:center}
+.row{display:flex;gap:8px;margin-top:12px}
+.row a{flex:1;padding:11px;border-radius:8px;text-decoration:none;font-weight:700;color:white;font-size:14px;text-align:center}
+.cours{background:#00A651} .exo{background:#007BFF} .devoir{background:#FF6B00}
+footer{background:#0F2A5C;color:white;padding:25px 20px;text-align:center;margin-top:30px}
+footer .dates{background:#FF6B00;padding:10px;border-radius:8px;margin:12px auto;max-width:600px;font-weight:700;font-size:14px}
+footer .contacts{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="top"><a href="index.html">← Accueil</a><b id="headerTxt">Leçon</b><a href="index.html">Accueil</a><a class="logout" href="#" onclick="deconnexion()">🔒 Déconnexion</a></div><div class="creator">Créé par <b>l'Ingénieur MBWANGI CP EXAUCE MBWANGI</b> — Né le <span class="date">13 Décembre 2004</span> • Plateforme créée le <span class="date">29 Novembre 2026</span></div></header>
+<div class="marquee"><span>MBWANGI SCHOOL • ENSEIGNEMENT PRIMAIRE • Créée le 29 Novembre 2026 •</span></div>
+<div class="hero"><h1 id="titre">Leçons</h1><p>Chaque leçon = 1 Cours + 1 Exercice + 1 Devoir</p></div>
+<div class="teacher-box" id="teacherBox"></div>
+<div class="grid" id="grid"></div>
+<footer><h3>MBWANGI SCHOOL © 2026</h3><div class="dates">Né le 13 Décembre 2004 | Plateforme créée le 29 Novembre 2026</div><div class="contacts"><span>📧 mbwangiexauce70@gmail.com</span><span>📞 0834209244</span><span>📘 Ingénieur Mbwangi CP Kivanga</span><span>🎵 Ingénieur Mbwangi Kivanga</span></div></footer>
+<script>
+// 🔐 PROTECTION PAR CLASSE
+if(localStorage.getItem('mbwangi_connecte')!=='oui'){ window.location.href='login.html'; }
+function deconnexion(){ localStorage.removeItem('mbwangi_connecte'); window.location.href='login.html'; }
+const p=new URLSearchParams(location.search);
+let classe=p.get('classe')||'1ere';
+let nomClasse=p.get('nomClasse')||'1ère Primaire';
+let matiere=p.get('matiere')||'math';
+let nomMatiere=p.get('nomMatiere')||'MATHÉMATIQUES';
+let role = localStorage.getItem('mbwangi_role');
+let maClasse = localStorage.getItem('mbwangi_classe');
+if(role==='eleve' && classe!==maClasse){ alert('⛔ Tu ne peux voir que ta classe'); window.location.href='login.html'; }
+document.getElementById('titre').innerText=nomMatiere+' - '+nomClasse;
+document.getElementById('headerTxt').innerText=nomMatiere;
+const enseignants = {
+  "1ere": [{ nom: "Enseignant 1ère - Nom à remplacer", whatsapp: "243800000001" }],
+  "2eme": [{ nom: "Enseignant 2ème - Nom à remplacer", whatsapp: "243800000002" }],
+  "3eme": [{ nom: "Enseignant 3ème - Nom à remplacer", whatsapp: "243800000003" }],
+  "4eme": [{ nom: "Enseignant 4ème - Nom à remplacer", whatsapp: "243800000004" }],
+  "5eme": [{ nom: "Enseignant 5ème - Nom à remplacer", whatsapp: "243800000005" }],
+  "6eme": [{ nom: "Enseignant 6ème - Nom à remplacer", whatsapp: "243800000006" }],
+};
+let ens = enseignants[classe] ? enseignants[classe][0] : enseignants["1ere"][0];
+document.getElementById('teacherBox').innerHTML = `👨‍🏫 <b>${ens.nom}</b> - ${nomClasse} : <a class="wa" href="https://wa.me/${ens.whatsapp}?text=Bonjour%2C%20je%20suis%20en%20${encodeURIComponent(nomClasse)}" target="_blank">💬 WhatsApp</a>`;
+const sousBranches={
+  math:["Numération","Opérations","Géométrie","Grandeur","Problème"],
+  francais:["Orthographe","Grammaire","Conjugaison","Vocabulaire","Analyse","Lecture"],
+  histoire:["Histoire Générale"],
+  geographie:["Géographie Générale"],
+  ecm:["Civique et Morale"],
+  edvie:["Éducation à la Vie"],
+  sciences:["Botanique","Anatomie","Zoologie"],
+};
+let liste=sousBranches[matiere]||["Leçon Générale"];
+function slug(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+let html='';
+liste.forEach(s=>{
+  let codeSous=slug(s);
+  let base=`detail-primaire.html?classe=${classe}&nomClasse=${encodeURIComponent(nomClasse)}&matiere=${matiere}&nomMatiere=${encodeURIComponent(nomMatiere)}&sous=${codeSous}&nomSous=${encodeURIComponent(s)}`;
+  html+=`<div class="card"><div class="card-top"><h2>${s}</h2><p>${nomMatiere} - ${nomClasse}</p></div><div class="card-body"><p>Sélectionnez le document :</p><div class="row"><a class="cours" href="${base}&type=cours">Cours</a><a class="exo" href="${base}&type=exercice">Exercice</a><a class="devoir" href="${base}&type=devoir">Devoir</a></div></div></div>`;
+});
+document.getElementById('grid').innerHTML=html;
+</script>
+</body>
+</html>

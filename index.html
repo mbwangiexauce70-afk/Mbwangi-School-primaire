@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBWANGI SCHOOL - Enseignement Primaire</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F6F7F9;color:#1A1A1A}
+header{background:#0F2A5C;color:white;padding:14px 25px;position:sticky;top:0;z-index:10}
+header .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header .logo{font-size:22px;font-weight:900} header .logo span{color:#FF6B00}
+header nav a{color:white;text-decoration:none;margin-left:16px;font-weight:600}
+header nav a.btn{background:#FF6B00;padding:9px 16px;border-radius:8px}
+header nav a.logout{background:#C00000;padding:9px 16px;border-radius:8px}
+header .creator{background:rgba(255,255,255,.08);margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13px;text-align:center;border-left:4px solid #FF6B00;line-height:1.6}
+header .creator b{color:#FF6B00} header .creator .date{color:#FFC107}
+.marquee{background:#FF6B00;color:white;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:800}
+.marquee span{display:inline-block;animation:defile 20s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.hero{background:linear-gradient(270deg,#0F2A5C,#1B4F9C,#FF6B00,#0F2A5C);background-size:300% 300%;animation:mouvement 8s ease infinite;color:white;padding:55px 20px;text-align:center}
+@keyframes mouvement{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero h1{font-size:44px;line-height:1.1} .hero h1 span{color:#FFC107}
+.hero p{margin:16px 0;font-size:17px}
+.hero a{display:inline-block;background:white;color:#0F2A5C;padding:14px 30px;border-radius:8px;font-weight:800;text-decoration:none}
+.bar{background:white;border-bottom:1px solid #E5E7EB;display:flex;justify-content:center;gap:25px;flex-wrap:wrap;padding:14px;font-weight:600;color:#0F2A5C}
+.section{max-width:1100px;margin:35px auto;padding:0 20px}
+.section h2{color:#0F2A5C;font-size:26px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}
+.card{background:white;border-radius:12px;padding:24px;text-align:center;border:1px solid #E5E7EB;border-top:4px solid #0F2A5C}
+.card .code{font-size:32px;font-weight:900;color:#FF6B00}
+.card h3{color:#0F2A5C;margin:8px 0 5px} .card p{color:#666;font-size:14px}
+.btn{display:block;background:#0F2A5C;color:white;padding:12px;border-radius:8px;text-decoration:none;margin-top:14px;font-weight:700}
+.btn:hover{background:#FF6B00}
+.teacher-mini{background:#E8F5E9;border-radius:10px;padding:10px;margin-top:12px;text-align:left;font-size:13px}
+.teacher-mini b{color:#0F2A5C}
+.wa{display:block;background:#25D366;color:white;padding:9px;border-radius:8px;text-decoration:none;text-align:center;font-weight:700;margin-top:8px;font-size:13px}
+.info{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:22px;text-align:center}
+footer{background:#0F2A5C;color:white;padding:30px 20px;margin-top:30px;text-align:center}
+footer h3{font-size:22px} footer h3 span{color:#FF6B00}
+footer .contacts{max-width:700px;margin:18px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+footer .contacts div{background:rgba(255,255,255,.08);padding:12px;border-radius:10px}
+footer .contacts b{color:#FFC107}
+footer .dates{background:#FF6B00;padding:12px;border-radius:10px;margin:15px auto;max-width:700px;font-weight:700}
+footer .creator{margin-top:15px;font-size:13px;opacity:.9;border-top:1px solid rgba(255,255,255,.2);padding-top:15px;line-height:1.6}
+@media(max-width:700px){.hero h1{font-size:32px} footer .contacts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="logo">MBWANGI <span>SCHOOL</span></div><nav><a href="index.html">Accueil</a><a href="#classes">Ma Classe</a><a href="#enseignants">Mon Enseignant</a><a class="logout" href="#" onclick="deconnexion()">🔒 Déconnexion</a></nav></div>
+  <div class="creator">✨ Créé par <b>l'Ingénieur MBWANGI CP EXAUCE MBWANGI</b> — Né le <span class="date">13 Décembre 2004</span><br>Ingénieur en Analyse et Conception, en Développement Web et Applications, Spécialiste en Infographie<br>📅 Plateforme créée le <span class="date">29 Novembre 2026</span></div>
+</header>
+<div class="marquee"><span>🌟 MBWANGI SCHOOL • ENSEIGNEMENT PRIMAIRE • Créée le 29 Novembre 2026 par l'Ingénieur MBWANGI CP EXAUCE MBWANGI • En cas de difficulté, contactez votre enseignant sur WhatsApp •</span></div>
+<div class="hero"><h1>MBWANGI SCHOOL<br><span>ENSEIGNEMENT PRIMAIRE</span></h1><p>Cours, Exercices et Devoirs pour la 1ère à la 6ème Primaire<br>En cas de difficulté, contactez votre enseignant sur WhatsApp</p><a href="#classes">Choisir ma classe →</a></div>
+<div class="bar"><span>Cours</span><span>Exercices</span><span>Devoirs</span><span>WhatsApp Enseignant</span><span>🔐 Accès Protégé</span></div>
+<div class="section" id="classes"><h2>Ma Classe</h2><p style="text-align:center;color:#666;margin-top:8px">Vous ne voyez que votre classe. L'Admin voit toutes les classes.</p><div class="grid" id="grid"></div></div>
+<div class="section" id="enseignants"><h2>👨‍🏫 Mon Enseignant - Contact WhatsApp</h2><p style="text-align:center;color:#666;margin-top:8px">En cas de difficulté, cliquez sur WhatsApp pour poser votre question</p><div class="grid" id="gridEnseignants"></div></div>
+<div class="section"><div class="info"><h2 style="color:#0F2A5C">Nos Matières</h2><p style="margin-top:10px">Mathématiques • Français • Histoire • Géographie • Éducation Civique et Morale • Éducation à la Vie • Sciences<br><br>Chaque leçon contient : <b>1 Cours + 1 Exercice + 1 Devoir</b></p></div></div>
+<footer>
+  <h3>MBWANGI <span>SCHOOL</span> © 2026</h3>
+  <p>Enseignement Primaire - Excellence et Discipline</p>
+  <div class="dates">🎂 Ingénieur MBWANGI CP EXAUCE MBWANGI — Né le 13 Décembre 2004 &nbsp;|&nbsp; 🚀 Plateforme créée le 29 Novembre 2026</div>
+  <div class="contacts">
+    <div>📧 <b>Gmail :</b><br>mbwangiexauce70@gmail.com</div>
+    <div>📞 <b>Téléphone :</b><br>0834209244</div>
+    <div>📘 <b>Facebook :</b><br>Ingénieur Mbwangi CP Kivanga</div>
+    <div>🎵 <b>TikTok :</b><br>Ingénieur Mbwangi Kivanga</div>
+  </div>
+  <div class="creator">Créé par l'Ingénieur MBWANGI CP EXAUCE MBWANGI — Né le 13 Décembre 2004<br>Analyse et Conception • Développement Web et Applications • Infographie<br>Plateforme créée le 29 Novembre 2026</div>
+</footer>
+<script>
+// 🔐 PROTECTION
+if(localStorage.getItem('mbwangi_connecte')!=='oui'){ window.location.href='login.html'; }
+function deconnexion(){ localStorage.removeItem('mbwangi_connecte'); localStorage.removeItem('mbwangi_classe'); localStorage.removeItem('mbwangi_role'); window.location.href='login.html'; }
+let role = localStorage.getItem('mbwangi_role');
+let maClasse = localStorage.getItem('mbwangi_classe');
+// 👨‍🏫 ENSEIGNANTS - REMPLACER ICI LES NOMS ET NUMÉROS WHATSAPP
+// Numéro WhatsApp = 243 + numéro sans le 0. Ex: 0834209244 -> 243834209244
+const enseignants = {
+  "1ere": [{ nom: "Enseignant 1ère - Nom à remplacer", matiere: "Titulaire 1ère - Toutes matières", whatsapp: "243800000001" }],
+  "2eme": [{ nom: "Enseignant 2ème - Nom à remplacer", matiere: "Titulaire 2ème - Toutes matières", whatsapp: "243800000002" }],
+  "3eme": [{ nom: "Enseignant 3ème - Nom à remplacer", matiere: "Titulaire 3ème - Toutes matières", whatsapp: "243800000003" }],
+  "4eme": [{ nom: "Enseignant 4ème - Nom à remplacer", matiere: "Titulaire 4ème - Toutes matières", whatsapp: "243800000004" }],
+  "5eme": [{ nom: "Enseignant 5ème - Nom à remplacer", matiere: "Titulaire 5ème - Toutes matières", whatsapp: "243800000005" }],
+  "6eme": [{ nom: "Enseignant 6ème - Nom à remplacer", matiere: "Titulaire 6ème - Toutes matières", whatsapp: "243800000006" }],
+};
+const toutesClasses=[
+  {n:"1ère Primaire", code:"1ere", desc:"Mathématiques, Français, Sciences"},
+  {n:"2ème Primaire", code:"2eme", desc:"Mathématiques, Français, Sciences"},
+  {n:"3ème Primaire", code:"3eme", desc:"Mathématiques, Français, Histoire"},
+  {n:"4ème Primaire", code:"4eme", desc:"Mathématiques, Français, Histoire, Géographie"},
+  {n:"5ème Primaire", code:"5eme", desc:"Toutes les matières - Préparation"},
+  {n:"6ème Primaire", code:"6eme", desc:"Toutes les matières - Examen"},
+];
+const classes = (role==='eleve') ? toutesClasses.filter(c=>c.code===maClasse) : toutesClasses;
+let h='';
+classes.forEach((c,i)=>{
+  let ens = enseignants[c.code][0];
+  h+=`<div class="card"><div class="code">${c.n}</div><h3>${c.n}</h3><p>${c.desc}</p><div class="teacher-mini">👨‍🏫 <b>${ens.nom}</b><br>${ens.matiere}<a class="wa" href="https://wa.me/${ens.whatsapp}?text=Bonjour%20Monsieur%2C%20je%20suis%20en%20${encodeURIComponent(c.n)}%2C%20j%27ai%20une%20difficult%C3%A9" target="_blank">💬 WhatsApp Enseignant</a></div><a class="btn" href="classe.html?classe=${c.code}&nom=${encodeURIComponent(c.n)}">Accéder aux cours →</a></div>`;
+});
+document.getElementById('grid').innerHTML=h;
+let he='';
+classes.forEach((c,i)=>{
+  let ens = enseignants[c.code][0];
+  he+=`<div class="card"><div class="code">👨‍🏫</div><h3>${c.n}</h3><p><b>${ens.nom}</b><br>${ens.matiere}<br>WhatsApp : 0${ens.whatsapp.slice(3)}</p><a class="wa" href="https://wa.me/${ens.whatsapp}?text=Bonjour%20Monsieur%2C%20je%20suis%20en%20${encodeURIComponent(c.n)}" target="_blank">💬 Contacter sur WhatsApp</a></div>`;
+});
+document.getElementById('gridEnseignants').innerHTML=he;
+</script>
+</body>
+</html>

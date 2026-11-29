@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours - MBWANGI SCHOOL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F6F7F9}
+header{background:#0F2A5C;color:white;padding:14px 25px}
+header .top{display:flex;justify-content:space-between;align-items:center}
+header .logo{font-weight:900} header .logo span{color:#FF6B00}
+header a{color:white;text-decoration:none;font-weight:600}
+header a.logout{background:#C00000;padding:8px 14px;border-radius:8px}
+header .creator{background:rgba(255,255,255,.08);margin-top:10px;padding:8px 12px;border-radius:8px;font-size:13px;text-align:center;border-left:4px solid #FF6B00;line-height:1.6}
+header .creator b{color:#FF6B00} header .creator .date{color:#FFC107}
+.marquee{background:#FF6B00;color:white;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+.marquee span{display:inline-block;animation:defile 20s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.hero{padding:35px 20px;text-align:center}
+.hero h1{font-size:32px;color:#0F2A5C} .hero h1 span{color:#FF6B00}
+.teacher-box{max-width:700px;margin:0 auto 20px;background:white;border:2px solid #25D366;border-radius:12px;padding:20px;text-align:center}
+.teacher-box h3{color:#0F2A5C}
+.wa{display:inline-block;background:#25D366;color:white;padding:12px 25px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:10px}
+.grid{max-width:1100px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:white;border-radius:12px;padding:22px;border:1px solid #E5E7EB;border-top:4px solid #0F2A5C}
+.card h3{color:#0F2A5C;margin-bottom:6px} .card p{color:#666;font-size:14px}
+.btn{display:block;background:#0F2A5C;color:white;padding:12px;border-radius:8px;text-decoration:none;text-align:center;margin-top:12px;font-weight:700}
+footer{background:#0F2A5C;color:white;padding:25px 20px;text-align:center;margin-top:30px}
+footer .dates{background:#FF6B00;padding:10px;border-radius:8px;margin:12px auto;max-width:600px;font-weight:700;font-size:14px}
+footer .contacts{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">MBWANGI <span>SCHOOL</span></div><a href="index.html">← Accueil</a><a class="logout" href="#" onclick="deconnexion()">🔒 Déconnexion</a></div><div class="creator">Créé par <b>l'Ingénieur MBWANGI CP EXAUCE MBWANGI</b> — Né le <span class="date">13 Décembre 2004</span> • Plateforme créée le <span class="date">29 Novembre 2026</span></div></header>
+<div class="marquee"><span>MBWANGI SCHOOL • ENSEIGNEMENT PRIMAIRE • En cas de difficulté, contactez votre enseignant sur WhatsApp •</span></div>
+<div class="hero"><h1 id="titre">Cours</h1><p>Sélectionnez une matière pour voir ses leçons</p></div>
+<div class="teacher-box" id="teacherBox"></div>
+<div class="grid" id="grid"></div>
+<footer><h3>MBWANGI SCHOOL © 2026</h3><div class="dates">Né le 13 Décembre 2004 | Plateforme créée le 29 Novembre 2026</div><div class="contacts"><span>📧 mbwangiexauce70@gmail.com</span><span>📞 0834209244</span><span>📘 Ingénieur Mbwangi CP Kivanga</span><span>🎵 Ingénieur Mbwangi Kivanga</span></div><p style="margin-top:12px;font-size:13px;opacity:.8">Créé par l'Ingénieur MBWANGI CP EXAUCE MBWANGI</p></footer>
+<script>
+// 🔐 PROTECTION PAR CLASSE
+if(localStorage.getItem('mbwangi_connecte')!=='oui'){ window.location.href='login.html'; }
+function deconnexion(){ localStorage.removeItem('mbwangi_connecte'); localStorage.removeItem('mbwangi_classe'); window.location.href='login.html'; }
+const p=new URLSearchParams(location.search);
+let classe=p.get('classe')||'1ere';
+let nom=p.get('nom')||'1ère Primaire';
+let role = localStorage.getItem('mbwangi_role');
+let maClasse = localStorage.getItem('mbwangi_classe');
+if(role==='eleve' && classe!==maClasse){
+  alert('⛔ Tu ne peux voir que ta classe : ' + localStorage.getItem('mbwangi_nom_classe'));
+  window.location.href='classe.html?classe='+maClasse+'&nom='+encodeURIComponent(localStorage.getItem('mbwangi_nom_classe'));
+}
+document.getElementById('titre').innerHTML='Cours de <span>'+nom+'</span>';
+const enseignants = {
+  "1ere": [{ nom: "Enseignant 1ère - Nom à remplacer", matiere: "Titulaire 1ère", whatsapp: "243800000001" }],
+  "2eme": [{ nom: "Enseignant 2ème - Nom à remplacer", matiere: "Titulaire 2ème", whatsapp: "243800000002" }],
+  "3eme": [{ nom: "Enseignant 3ème - Nom à remplacer", matiere: "Titulaire 3ème", whatsapp: "243800000003" }],
+  "4eme": [{ nom: "Enseignant 4ème - Nom à remplacer", matiere: "Titulaire 4ème", whatsapp: "243800000004" }],
+  "5eme": [{ nom: "Enseignant 5ème - Nom à remplacer", matiere: "Titulaire 5ème", whatsapp: "243800000005" }],
+  "6eme": [{ nom: "Enseignant 6ème - Nom à remplacer", matiere: "Titulaire 6ème", whatsapp: "243800000006" }],
+};
+let ens = enseignants[classe] ? enseignants[classe][0] : enseignants["1ere"][0];
+document.getElementById('teacherBox').innerHTML = `<h3>👨‍🏫 Enseignant de ${nom}</h3><p><b>${ens.nom}</b> - ${ens.matiere}<br>WhatsApp : 0${ens.whatsapp.slice(3)}<br><span style="color:#666;font-size:13px">En cas de difficulté, contactez votre enseignant</span></p><a class="wa" href="https://wa.me/${ens.whatsapp}?text=Bonjour%20Monsieur%2C%20je%20suis%20en%20${encodeURIComponent(nom)}%2C%20j%27ai%20une%20difficult%C3%A9" target="_blank">💬 Contacter sur WhatsApp</a>`;
+const cours=[
+  {nom:"MATHÉMATIQUES", code:"math", desc:"Numération, Opérations, Géométrie, Grandeur, Problème"},
+  {nom:"FRANÇAIS", code:"francais", desc:"Orthographe, Grammaire, Conjugaison, Vocabulaire, Analyse, Lecture"},
+  {nom:"HISTOIRE", code:"histoire", desc:"Histoire Générale"},
+  {nom:"GÉOGRAPHIE", code:"geographie", desc:"Géographie Générale"},
+  {nom:"ÉDUCATION CIVIQUE ET MORALE", code:"ecm", desc:"Civique et Morale"},
+  {nom:"ÉDUCATION À LA VIE", code:"edvie", desc:"Éducation à la Vie"},
+  {nom:"SCIENCES", code:"sciences", desc:"Botanique, Anatomie, Zoologie"},
+];
+let html='';
+cours.forEach(co=>{html+=`<div class="card"><h3>${co.nom}</h3><p>${co.desc}</p><a class="btn" href="matiere.html?classe=${classe}&nomClasse=${encodeURIComponent(nom)}&matiere=${co.code}&nomMatiere=${encodeURIComponent(co.nom)}">Voir les leçons →</a></div>`});
+document.getElementById('grid').innerHTML=html;
+</script>
+</body>
+</html>
